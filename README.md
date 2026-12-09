@@ -1,12 +1,26 @@
 # Awesome AI Video Editing
 
-> 从「AI 剪辑提效」到「程序化视频生成」，双轨并行的视频生产力工具全景图谱
+> v2.0（2026-12-09）：先选生产链，再选工具。三条链、七段工序和四条配方写在 [视频生产系统 v2.0](docs/视频生产系统-v2.md)。
+
+---
+
+## 先做这个决定
+
+| 你现在有什么 | 走哪条链 | 第一份文档 | 第一件工具 |
+|:---|:---|:---|:---|
+| 口播、Vlog，素材已经拍完 | 剪已有素材 | [生产系统 · 配方 A](docs/视频生产系统-v2.md#recipe-a) | 剪映；按字幕删句子用 AutoCut 或 FunClip |
+| 长视频要切成竖屏短视频 | 剪已有素材 | [生产系统 · 配方 B](docs/视频生产系统-v2.md#recipe-b) | 本地用 Clips Kitty，上传用 shortshort |
+| 画面还不存在，要做电影级短剧 | 生成镜头 | [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) | 先写一镜提示词；完整 skill 先不装 |
+| 同一模板要换数据反复出片 | 代码生成 | [demo/remotion](demo/remotion/README.md) | Remotion |
+| 要让 Agent 改一条真实时间线 | 剪已有素材 + Agent 层 | [生产系统 · Agent 层](docs/视频生产系统-v2.md#agent-layer) | CutVoke |
+
+工序、衔接方式和验收单在 [视频生产系统 v2.0](docs/视频生产系统-v2.md)。下面的表格仍是工具条目本身。
 
 ---
 
 ## 项目简介
 
-本项目整理 **AI 视频剪辑提效** 与 **程序化视频生成** 两类工具，并附有本地示例和学习文档。工具全景主要面向已有剪辑基础的视频创作者，以及要用代码或 AI coding 工具做视频自动化的开发者。刚开始用 AI 做电影级短剧的读者，直接看下面的学习文档。覆盖：
+本项目整理 **剪已有素材**、**生成镜头**、**代码生成视频** 三条生产链，并附有本地示例和学习文档。工具全景主要面向已有剪辑基础的视频创作者，以及要用代码或 AI coding 工具做视频自动化的开发者。刚开始用 AI 做电影级短剧的读者，先看学习文档，再回到生产系统里的配方 C。覆盖：
 
 - **AI 剪辑提效**：自动剪辑、字幕生成、批量处理、画质增强、特效合成等——用 AI 更快地处理「已有素材」
 - **程序化视频生成**：用代码、数据、模板从零生成视频帧与成片——让开发者和 AI Agent 直接生产视频
@@ -21,7 +35,8 @@
 
 | 文档 | 读者 | 里面有什么 |
 |:---|:---|:---|
-| [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) | 刚开始用 AI 做电影级短剧的初学者 | v0.1（2026-11-07）。按最小知识集讲单镜提示词、资产锁和简化四阶段流程，并写明完整电影 skill 与小云雀一类平台先不装、用到再查原文 |
+| [视频生产系统 v2.0](docs/视频生产系统-v2.md) | 已经打开仓库、要决定走哪条链的人 | 2026-12-09。决策表、七段工序、四条配方、Agent 层，以及哪份旧文档仍然有效 |
+| [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) | 刚开始用 AI 做电影级短剧的初学者 | v0.1（2026-11-07）。按最小知识集讲单镜提示词、资产锁和简化四阶段流程，并写明完整电影 skill 与小云雀一类平台先不装、用到再查原文。v2.0 没有改这篇正文 |
 | [Remotion 最小知识集学习手册](demo/remotion/最小知识集学习手册.md) | 想用 React 做程序化视频的开发者 | 配合可运行示例 [demo/remotion](demo/remotion/README.md) |
 | [Hyperframes 最小知识集学习手册](demo/hyperframes/最小知识集学习手册.md) | 想用 HTML 渲染视频的开发者 | 配合可运行示例 [demo/hyperframes](demo/hyperframes/README.md) |
 
@@ -37,7 +52,9 @@
 | **输出逻辑** | 更快剪、修、拼、增强现有素材 | 从零生成、参数化生成、批量生成 |
 | **代表工具** | 剪映、AutoCut、FunClip、Descript、Video2X | Remotion、Motion Canvas、Revideo、Hyperframes、Manim |
 
-> **交界地带**：FFmpeg 是两个赛道共同依赖的底层基础设施；MoviePy 处在中间层，既能脚本化剪辑已有素材，也能通过文本、图形、图片序列合成新视频。
+> **交界地带**：FFmpeg 是这两个赛道共同依赖的底层基础设施；MoviePy 处在中间层，既能脚本化剪辑已有素材，也能通过文本、图形、图片序列合成新视频。
+>
+> **第三条链**：生成镜头。原料是提示词和参考图，工序在 [视频生产系统 v2.0](docs/视频生产系统-v2.md) 的配方 C，提示词规则在学习文档 v0.1。它不进这张对照表。
 
 ---
 
@@ -58,26 +75,27 @@
 ## 项目全景图
 
 ```
-视频生产力工具生态
+视频生产系统 v2.0
 │
-├── AI 剪辑提效（已有素材 → 更快剪/修/拼/增强）
-│   ├── 智能剪辑生成（端到端）
-│   ├── 剪辑辅助提效（单点增强）
-│   ├── 画质增强与修复
-│   ├── AI 特效与合成
-│   └── 工作流与效率
+├── 链 A  剪已有素材
+│   ├── 理解（faster-whisper / WhisperX / auto-editor）
+│   ├── 结构与剪辑（剪映、AutoCut、FunClip、CutVoke）
+│   ├── 增强（Video2X、字幕、授权范围内的换脸）
+│   └── 交付（FFmpeg、pyJianYingDraft）
 │
-├── 程序化视频生成（代码/数据/模板 → 从零生成视频）
-│   ├── 代码生成视频核心框架
-│   ├── AI/Agent 辅助生成视频代码
-│   ├── 技术动画与可视化
-│   ├── 设计侧动效转程序化资产
-│   └── API / SaaS 模板化批量生成
+├── 链 B  生成镜头
+│   ├── 提示词与资产锁（学习文档 v0.1）
+│   ├── 开源短剧工程（Toonflow-app）
+│   └── 生成上游（Runway、Pika、可灵、即梦）
 │
-└── 底层基础设施（两个赛道共用）
-    ├── FFmpeg / ffmpeg.wasm
-    ├── MoviePy
-    └── 编码/转码/封装
+├── 链 C  代码生成
+│   ├── Remotion / Motion Canvas / Revideo / Manim
+│   ├── Agent 写代码（Hyperframes、video-shotcraft、Orkas、OpenMotion）
+│   └── 模板 API（Shotstack、Creatomate、JSON2Video）
+│
+└── 横切
+    ├── Agent / MCP 层（只调用本页已经写明的接口）
+    └── 验收（链 A 看字幕和切点，链 B 用学习文档五问，链 C 看换数据还能不能渲染）
 ```
 
 ---
@@ -113,6 +131,16 @@
 | [Video-subtitle-master](https://github.com/buxuku/video-subtitle-master) | 开源 | 批量字幕生成+AI 翻译，基于 Whisper，GUI 操作便捷 | Win/Mac/Linux | 免费 | 9.5/10 |
 | [Descript](https://www.descript.com/) | 桌面+网页 | 文本编辑视频标杆，语音克隆 Overdub，播客/口播剪辑神器 | Win/Mac/网页 | 免费+付费 | 9.5/10 |
 | [Video-subtitle-remover](https://github.com/YaoFANGUK/video-subtitle-remover) | 开源 | AI 去除视频硬字幕，无损分辨率处理 | Win/Mac/Linux | 免费 | 8/10 |
+
+#### 理解素材的本地底座（v2.0）
+
+字幕工具和口播粗剪都靠这一层。2026-12-09 按官方仓库核对后补入，分数用的是清单已有的相关性维度，没有并进 2025-01 的旧名次。
+
+| 工具 | 类型 | 核心能力 | 平台 | 价格 | 相关性 |
+|:---|:---|:---|:---|:---|:---:|
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | 开源 | Whisper 的 CTranslate2 实现（MIT）。官方说明同精度下更快、更省内存，支持 8-bit 量化、词级时间戳和 Silero VAD。2026-12-09 页面约 27.3k Stars | Win/Mac/Linux | 免费 | 8.5/10 |
+| [WhisperX](https://github.com/m-bain/whisperX) | 开源 | 在 faster-whisper 上做强制对齐，给出词级时间戳；说话人分离另接 pyannote，需要 Hugging Face 读取令牌和模型协议。官方写明重叠语音和分离效果有限 | Win/Mac/Linux | 免费 | 8/10 |
+| [auto-editor](https://github.com/Wyattblue/auto-editor) | 开源 | 命令行按响度做第一遍剪辑，默认切掉安静段，也可按运动量切（The Unlicense）。官网 https://auto-editor.com/ 。2026-12-09 页面约 6.4k Stars | Win/Mac/Linux | 免费 | 8.5/10 |
 
 #### 画质增强与修复
 
@@ -220,6 +248,12 @@
 | P0 | **AutoCut** | 9.5/10 | 9/10 | 字幕驱动剪辑逻辑清晰，适合让 AI 修改剪辑规则和批处理流程 | 改造为「识别 → 文本筛选 → 自动裁剪」流水线 |
 | P0 | **MoneyPrinterTurbo** | 9/10 | 9.5/10 | Python 全链路项目，脚本、配音、字幕、素材、渲染模块都可拆解 | 先跑通端到端，再替换文案、素材检索、配音或模板模块 |
 | P0 | **Hyperframes** | 10/10 | 8.5/10 | 明确面向 Agent，用 HTML/CSS 描述视频，降低代码生成门槛 | 用 LLM 生成 HTML 视频片段，再验证渲染稳定性 |
+| P1 | **CutVoke** | 9/10 | 8/10 | 自带 MCP，Agent 能改本地多轨时间线，人还可以在同一工程里继续剪 | 先改剪切、字幕、音频，再人工收尾 |
+| P1 | **OrkasVideoStudio** | 9/10 | 8.5/10 | Skills、CLI、MCP 都在，核心流程不要求 API Key | 把编排、生成、剪辑和交付检查接到同一条 Agent 流程 |
+| P1 | **video-shotcraft** | 9/10 | 8.5/10 | 给 Claude Code / Codex 的 Remotion 技能，含镜头配方和剪映导出 | 做可编辑的产品宣传片 |
+| P1 | **pyJianYingDraft** | 9/10 | 8/10 | Python 生成剪映草稿，适合把已经确定的切点送进剪映 | 批量混剪先出草稿，精修仍回剪映 |
+| P1 | **auto-editor** | 9.5/10 | 8.5/10 | 命令行按响度或运动量切第一遍，参数稳定，适合放进脚本 | 口播粗剪的第一刀，细剪仍交给 AutoCut 或剪映 |
+| P1 | **faster-whisper** | 9/10 | 8.5/10 | Python 转写接口明确，是字幕和按文字剪辑的上游 | 先出带时间码的文字，再决定用哪一个剪辑器 |
 | P1 | **Revideo** | 9.5/10 | 9/10 | 服务端/批量渲染定位清楚，适合接入后端任务队列 | 做参数化短视频、批量广告、自动化运营素材 |
 | P1 | **Manim** | 9.5/10 | 9/10 | Python API 明确，AI 很适合生成公式、图形和动画脚本 | 做数学、算法、知识科普类解释动画 |
 | P1 | **FunClip** | 9/10 | 8.5/10 | ASR + 视频剪辑链路明确，适合接入本地模型和批量任务 | 做知识类/口播视频的自动粗剪与字幕生成 |
@@ -235,7 +269,8 @@
 |:---|:---:|:---:|:---|
 | 剪映/CapCut | 4/10 | 9/10 | 直接作为消费级/运营级 AI 剪辑工具使用 |
 | Descript | 5/10 | 8.5/10 | 适合口播、播客、文本编辑视频，不适合深度源码改造 |
-| Runway / Pika / 可灵 / 即梦 | 4/10 | 8/10 | 作为生成素材或创意特效上游，不作为本地自动化核心 |
+| Runway / Pika / 可灵 | 4/10 | 8/10 | 模型本身仍不做源码级改造。README 已记录官方 MCP 或插件，Agent 按那些地址下单，当作生成上游 |
+| 即梦 | 4/10 | 7.5/10 | 与剪映生态联动的生成上游。本仓库没有它的官方 MCP 地址，不要自行编一个 |
 | DaVinci Resolve | 5.5/10 | 8/10 | 专业后期与调色强，但 AI coding 改造门槛高 |
 
 ### AI Coding 选型优先级（程序化视频生成）
@@ -264,7 +299,9 @@
 | **技术动画、架构演示、算法讲解** | Motion Canvas 或 Manim Community |
 | **服务端批量生成短视频** | Revideo / Remotion + 队列系统 + 对象存储 |
 | **AI Agent 自动写视频页面并导出** | Hyperframes + LLM + HTML/CSS 模板库 |
-| **电影级短剧（用提示词生成镜头）** | 先读 [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md)；完整电影 skill 和小云雀一类平台先不装 |
+| **电影级短剧（用提示词生成镜头）** | 先读 [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md)，按 [配方 C](docs/视频生产系统-v2.md#recipe-c) 衔接；完整电影 skill 和小云雀一类平台先不装 |
+| **长视频切竖屏短视频** | Clips Kitty（本地）或 shortshort（上传） |
+| **口播先去停顿再精剪** | auto-editor + AutoCut 或 FunClip + 剪映 |
 | **营销素材模板化批量出片** | Creatomate / Shotstack / JSON2Video |
 
 ---
@@ -302,15 +339,16 @@
 
 ```
 awesome-ai-video-editing/
-├── README.md                                    # 本文件：项目总览与双轨全景图
+├── README.md                                    # 本文件：工具条目。决策先看文首表格
 ├── docs/
-│   └── AI电影短剧制作学习文档.md                  # 电影级短剧入门学习路径（v0.1，2026-11-07）
+│   ├── 视频生产系统-v2.md                        # v2.0 生产系统：工序、配方、Agent 层
+│   └── AI电影短剧制作学习文档.md                  # 电影级短剧入门学习路径（v0.1，2026-11-07，正文未改）
 ├── demo/
 │   ├── remotion/                                # Remotion 数据驱动视频示例 + 最小知识集学习手册
 │   └── hyperframes/                             # Hyperframes：HTML 渲染视频示例 + 最小知识集学习手册
 ├── 相关性资源集/
-│   ├── AI剪辑提效_全网高相关性项目清单.md        # AI 剪辑提效清单（38 个工具，整理于 2025-01）
-│   ├── 程序化视频生成_全网高相关性项目清单.md    # 代码/数据驱动视频生成清单（25 个工具，整理于 2026-06-01）
+│   ├── AI剪辑提效_全网高相关性项目清单.md        # 2025-01 名次快照；文末附 README 已有、未重排的条目
+│   ├── 程序化视频生成_全网高相关性项目清单.md    # 2026-06-01 名次快照；文末附未重排的条目
 │   ├── AI剪辑提效vs程序化视频生成.md            # 两条赛道的本质区别与选型对比
 │   └── AI剪辑提效vs程序化视频生成.png           # 对比可视化图
 ```
@@ -321,19 +359,23 @@ awesome-ai-video-editing/
 
 ### 新手推荐路径
 
+先用文首的决策表选定一条链。选的是「剪已有素材」时，再走下面四步：
+
 ```
 第 1 步：熟悉现有工具
 └── 深度使用剪映 AI 功能（图文成片、智能字幕）
 
-第 2 步：单点提效
-└── 尝试 AutoCut 或 FunClip 进行字幕驱动剪辑
+第 2 步：听懂再剪
+└── faster-whisper 或 WhisperX 转写，auto-editor 去掉长停顿
 
-第 3 步：批量生产
-└── 探索 MoneyPrinterTurbo 或二剪助手的自动化能力
+第 3 步：按文字精剪
+└── AutoCut 或 FunClip
 
-第 4 步：画质升级
-└── 使用 Video2X 或 DaVinci Resolve 提升成片质量
+第 4 步：画质与交付
+└── 需要时用 Video2X 或 DaVinci Resolve，导出用剪映或 FFmpeg
 ```
+
+生成镜头走 [学习文档](docs/AI电影短剧制作学习文档.md)。代码生成走 [demo/remotion](demo/remotion/README.md)。
 
 ### 进阶探索
 
@@ -341,7 +383,7 @@ awesome-ai-video-editing/
 - **想跑仓库里的程序化示例** → [demo/remotion](demo/remotion/README.md)、[demo/hyperframes](demo/hyperframes/README.md)
 - **想深入了解技术原理** → 查看开源项目的 GitHub 仓库
 - **需要特定场景解决方案** → 查阅按场景选择工具表格
-- **查工具清单的整理时间** → 「相关性资源集」里，AI 剪辑提效清单标注 2025 年 1 月，程序化视频生成清单标注 2026 年 6 月 1 日。本次没有重查工具表，功能与价格以各官方页面为准
+- **查工具清单的整理时间** → 旧名次表仍分别标注 2025 年 1 月和 2026 年 6 月 1 日，v2.0 没有重打这些名次。导航以文首决策表和 [视频生产系统 v2.0](docs/视频生产系统-v2.md) 为准
 - **想让 AI 参与视频开发** → 查看 AI Coding 适配度章节
 
 ---
@@ -380,6 +422,6 @@ awesome-ai-video-editing/
 
 ---
 
-*索引更新：2026-11-22。本次全量验活 README 与资源集外链，修正二剪助手（原误链 MoneyPrinterTurbo，改为其官网）、度加剪辑（改为百度 AIGC 入口）与万兴喵影链接，删除两轮实测不可达且无可验证官方替代入口的随心剪条目，并新增 NarratoAI、OpenCreator、short-video-factory、Toonflow-app、pyJianYingDraft、video-shotcraft、OpenMotion 共 7 条（Star 数为 2026-11-22 连接器实测）。此前 2026-11-11 版新增电影级短剧学习文档（v0.1，原文写于 2026-11-07），并补上仓库里已有的 `demo/remotion`、`demo/hyperframes` 入口。*
-*工具全景图主体整理于 2026 年 6 月。其后 README 收录了 OrkasVideoStudio（2026-07-30 提交，2026-09-20 合并）和 videos.social（2026-08-16 提交，2026-09-20 合并）。两份工具清单仍分别标注 2025 年 1 月、2026 年 6 月 1 日，本次未重查。*
+*v2.0：2026-12-09。新增 [视频生产系统](docs/视频生产系统-v2.md)（决策、七段工序、四条配方、Agent 层），并补上理解层底座 faster-whisper、WhisperX、auto-editor。这三件的 Star 数是当日查阅 GitHub 页面的结果。旧名次表没有重打。学习文档 v0.1 正文未改。*
+*上一索引：2026-11-22。全量验活外链，修正二剪助手、度加剪辑与万兴喵影链接，删除随心剪，并新增 NarratoAI、OpenCreator、short-video-factory、Toonflow-app、pyJianYingDraft、video-shotcraft、OpenMotion（Star 数为 2026-11-22 实测）。*
 *整理者：AI 视频剪辑提效工具全景图谱项目*
