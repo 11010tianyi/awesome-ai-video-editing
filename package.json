@@ -1,0 +1,11 @@
+{
+  "name": "awesome-ai-video-editing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs"
+  },
+  "dependencies": {
+    "marked": "^15.0.12"
+  }
+}
