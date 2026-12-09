@@ -3,7 +3,7 @@
 > **说明**：本文档以本仓库「AI 视频剪辑提效工具全景图谱」定位为锚点，汇总主题高度相关的开源项目、在线工具、桌面软件与移动端应用，并补充同类高相关条目。  
 > **排序规则**：按 **与本项目主题的相关性得分（10 分制，高→低）** 降序排列；同分按「开源项目 → 在线工具 → 桌面软件 → 移动端 App」大致分组。
 >
-> **状态（2026-11-22）**：下面的排序和条目主体仍是 2025 年 1 月的整理；2026-11-22 做了一轮外链验活：修正度加剪辑（改为百度 AIGC 入口 https://aigc.baidu.com/）、万兴喵影（改为国际站）与二剪助手（补官网链接）三处链接，删除两轮实测不可达且无可验证官方替代入口的随心剪、快影（官网链接）、智影、清影四条（快影的 App 条目无链接，保留）。仓库 README 在此之后另外写进了 [videos.social](https://videos.social/)。程序化视频生成不在本清单里。电影级短剧的入门学习路径见 [AI电影短剧制作学习文档](../docs/AI电影短剧制作学习文档.md)。
+> **状态（2026-12-09，v2.0）**：下面的排序总表仍是 2025 年 1 月的名次。2026-11-22 只做了外链验活：修正度加剪辑（https://aigc.baidu.com/）、万兴喵影（国际站）与二剪助手三处链接，删除随心剪、快影官网、智影、清影四条（快影的无链接 App 条目保留）。v2.0 没有重打名次。导航改看 [视频生产系统 v2.0](../docs/视频生产系统-v2.md)。文末列出 README 已经收录、本表未排进名次的条目。
 
 **相关性打分维度（综合）**  
 1. 是否直接解决 **AI 视频剪辑提效** 核心问题（自动剪辑、字幕生成、批量处理等）；  
@@ -215,11 +215,35 @@
 
 ## 与开源生态的关系
 
-- 本文件位于 **`awesome-ai-video-editing/相关性资源集/`**，作为项目文档的一部分，与 README.md 形成互补。  
-- README.md 侧重「快速上手与场景推荐」，本文档侧重「系统性整理与深度对比」。  
-- 开源项目条目均附 GitHub 链接与许可证信息，便于技术评估与合规使用。
+- 本文件位于 **`awesome-ai-video-editing/相关性资源集/`**。v2.0 起，工序和选型看 [视频生产系统 v2.0](../docs/视频生产系统-v2.md)，本文件保留历史名次。
+- 开源项目条目均附 GitHub 链接，便于技术评估与合规使用。
+
+---
+
+## v2.0 附录：README 已收录、本排序表未重排
+
+这些条目的一句话定位以 README 当前行文为准。这里不给新的名次，避免把 2025-01 的排序假装重排过。
+
+| 名称 | 链接 | 在生产系统里的位置 |
+|:---|:---|:---|
+| faster-whisper | https://github.com/SYSTRAN/faster-whisper | 工序 2，本地转写。2026-12-09 核对官方仓库后写入 README |
+| WhisperX | https://github.com/m-bain/whisperX | 工序 2，词级时间戳与说话人分离 |
+| auto-editor | https://github.com/Wyattblue/auto-editor | 工序 2，按响度或运动量做第一遍剪辑 |
+| videos.social | https://videos.social/ | 工序 4，博客 / PDF / 提示词做成无脸视频 |
+| NarratoAI | https://github.com/linyqh/NarratoAI | 工序 4，解说并剪辑 |
+| OpenCreator | https://github.com/krillinai/OpenCreator | 工序 4，翻译与配音 |
+| short-video-factory | https://github.com/YILS-LIN/short-video-factory | 工序 4，营销短视频批量出 |
+| Toonflow-app | https://github.com/HBAI-Ltd/Toonflow-app | 链 B，剧本、分镜、角色与场景 |
+| RemakeThat | https://remakethat.com/ | 工序 4，爆款链接改写成无脸翻拍 |
+| Clips Kitty | https://github.com/ColinGPT9/clips-studio | 配方 B，本地长视频切竖屏 |
+| 剪灵/SoulCut | https://github.com/0xhappyboy/SoulCut/releases/latest | 工序 3，带时间线的桌面剪辑，可让 LLM 控制轨道块 |
+| shortshort | https://www.shortshort.io/ | 配方 B，上传长视频切竖屏 |
+| pyJianYingDraft | https://github.com/GuanYixuan/pyJianYingDraft | 工序 6，生成剪映草稿 |
+| CutVoke | https://github.com/frankShan001/CutVoke | Agent 层，MCP 编辑本地多轨时间线 |
+| Deep Swap AI | https://deepswapai.io/ai-face-swap-video | 工序 5，在线换脸。只在有授权的素材上使用 |
+| Hotel Lobby AI Trend | https://hotellobbyaitrend.com/ | 工序 5，双人模板视频，不是通用剪辑器 |
 
 ---
 
 *整理说明：基于公开网络检索、GitHub 趋势、领域常识汇编；链接与产品形态可能随时间变更，请以各项目官方页面为准。*  
-*最后更新：2025 年 1 月*
+*排序总表最后更新：2025 年 1 月（2026-11-22 只验活链接）。上方 v2.0 附录写于 2026-12-09，没有重排名次。*
