@@ -121,6 +121,7 @@
 | [Clips Kitty](https://github.com/ColinGPT9/clips-studio) | 开源 | 把长视频和 Twitch/Kick/YouTube 直播回放切成带字幕的 9:16 竖屏短视频：本地 Whisper 转写、本地大模型挑选高光、说话人跟踪裁切，全部在自己电脑上运行（AGPL-3.0） | Windows | 免费 | 8/10 |
 | [剪灵/SoulCut](https://github.com/0xhappyboy/SoulCut/releases/latest) | 桌面 | 一款免费的非线性音视频编辑系统, 内置了多种视频特效（如特效、滤镜、转场和运镜效果）,并支持利用锚点、时间戳和关键帧实现线性动画功能, 支持LLM对时间线中轨道块的控制. | Windows/MacOS/Linux | 免费 | 7/10 |
 | [shortshort](https://www.shortshort.io/) | 网页 | 上传一段长视频（演讲、播客、课程），按完整句子选出 15–90 秒片段，跟随人脸重构为 9:16 竖屏并加逐词字幕，导出 1080×1920 MP4 | 网页 | 免费+付费 | 7/10 |
+| [Clipping AI](https://clippingai.org/) | 网页 | 浏览器端长访谈/播客高光切片工具：按语音转写自动挑片段、主动说话人追踪重构 9:16 竖屏、逐词字幕与按词微调起止，本地渲染导出 1080p 无水印 MP4 | 网页 | 免费+付费 | 7.5/10 |
 
 #### 剪辑辅助提效（单点增强）
 
@@ -194,6 +195,7 @@
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | 开源+Agent 技能 | 面向 Claude Code 与 Codex 的 AI 视频技能，基于 Remotion 做可编辑的产品宣传片，含 124 张镜头配方卡与剪映导出（21.9k Stars，2026-07 建仓，2026-11-22 仍在更新） | TypeScript, Remotion | 9/10 |
 | [OpenMotion](https://github.com/nexu-io/openmotion) | 开源+Agent 工具链 | 开源 Agentic 视频工作室，把参考视频变成可编辑的品牌动态图形并导出 MP4，支持 22 种 Agent（14.7k Stars，2026-05 建仓，2026-11-22 仍在更新） | TypeScript, HTML | 8.5/10 |
 | [Motion Skills](https://github.com/iart-ai/motion-skills) | 开源+Agent 技能 | 面向 Claude Code、Codex、Cursor 等编码 Agent 的动效技能集，19 个可单独安装的技能包，覆盖文字动效、数据图表、讲解视频、3D/WebGL、数学动画与透明下三分之一字幕（MIT） | Agent Skills (SKILL.md) | 8/10 |
+| [LEGO Style Video Skill](https://github.com/yuzhang-zhong/lego-style-video) | 开源+Agent 技能 | 面向积木定格短片（brickfilm）的 9:16 分镜与离线 3D 预演技能，锁定人仔比例与凸粒底板防风格漂移，支持可选视频模型提示词编译（MIT；完整展板与 MP4/GIF 合成需 Windows + FFmpeg） | Agent Skills (SKILL.md), Node.js | 7/10 |
 
 #### 技术动画与可视化
 
