@@ -142,6 +142,7 @@
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | 开源 | Whisper 的 CTranslate2 实现（MIT）。官方说明同精度下更快、更省内存，支持 8-bit 量化、词级时间戳和 Silero VAD。2026-12-09 页面约 27.3k Stars | Win/Mac/Linux | 免费 | 8.5/10 |
 | [WhisperX](https://github.com/m-bain/whisperX) | 开源 | 在 faster-whisper 上做强制对齐，给出词级时间戳；说话人分离另接 pyannote，需要 Hugging Face 读取令牌和模型协议。官方写明重叠语音和分离效果有限 | Win/Mac/Linux | 免费 | 8/10 |
 | [auto-editor](https://github.com/Wyattblue/auto-editor) | 开源 | 命令行按响度做第一遍剪辑，默认切掉安静段，也可按运动量切（The Unlicense）。官网 https://auto-editor.com/ 。2026-12-09 页面约 6.4k Stars | Win/Mac/Linux | 免费 | 8.5/10 |
+| [ReMynd](https://remyndai.com) | Productivity | 为你的 Mac 和 AI Agent 打造的本地照相记忆桌面应用。 | macOS | Freemium | - |
 
 #### 画质增强与修复
 
