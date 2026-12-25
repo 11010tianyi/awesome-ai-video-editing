@@ -193,6 +193,7 @@
 | [Hyperframes](https://github.com/heygen-com/hyperframes) | 开源+AI 辅助 | 写 HTML、渲染视频，定位 Agent 友好的 AI 视频代码生成框架 | TypeScript, HTML/CSS | 8.5/10 |
 | [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | 开源+Agent 工具链 | 通过 Skills、CLI 和 MCP 驱动视频编排、生成、剪辑与确定性交付检查，核心流程无需 API Key | TypeScript, CLI/MCP | 9/10 |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | 开源+Agent 技能 | 面向 Claude Code 与 Codex 的 AI 视频技能，基于 Remotion 做可编辑的产品宣传片，含 124 张镜头配方卡与剪映导出（21.9k Stars，2026-07 建仓，2026-11-22 仍在更新） | TypeScript, Remotion | 9/10 |
+| [MartLLM](https://martllm.com) | 托管 API+MCP（付费，无免费额度） | 561 个视频模型统一接口，先报价后生成：quote 返回单次调用的价格上限，任务在该上限内执行 | HTTPS, MCP | 8/10 |
 | [OpenMotion](https://github.com/nexu-io/openmotion) | 开源+Agent 工具链 | 开源 Agentic 视频工作室，把参考视频变成可编辑的品牌动态图形并导出 MP4，支持 22 种 Agent（14.7k Stars，2026-05 建仓，2026-11-22 仍在更新） | TypeScript, HTML | 8.5/10 |
 | [Motion Skills](https://github.com/iart-ai/motion-skills) | 开源+Agent 技能 | 面向 Claude Code、Codex、Cursor 等编码 Agent 的动效技能集，19 个可单独安装的技能包，覆盖文字动效、数据图表、讲解视频、3D/WebGL、数学动画与透明下三分之一字幕（MIT） | Agent Skills (SKILL.md) | 8/10 |
 | [LEGO Style Video Skill](https://github.com/yuzhang-zhong/lego-style-video) | 开源+Agent 技能 | 面向积木定格短片（brickfilm）的 9:16 分镜与离线 3D 预演技能，锁定人仔比例与凸粒底板防风格漂移，支持可选视频模型提示词编译（MIT；完整展板与 MP4/GIF 合成需 Windows + FFmpeg） | Agent Skills (SKILL.md), Node.js | 7/10 |
