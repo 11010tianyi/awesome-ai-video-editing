@@ -13,6 +13,7 @@
 | 画面还不存在，要做电影级短剧 | 生成镜头 | [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) | 先写一镜提示词；完整 skill 先不装 |
 | 同一模板要换数据反复出片 | 代码生成 | [demo/remotion](demo/remotion/README.md) | Remotion |
 | 要让 Agent 改一条真实时间线 | 剪已有素材 + Agent 层 | [生产系统 · Agent 层](docs/视频生产系统-v2.md#agent-layer) | CutVoke |
+| 要让 Agent 改剪映 / CapCut 自己的草稿 | 剪已有素材 + Agent 层 | [生产系统 · Agent 层](docs/视频生产系统-v2.md#agent-layer) | capcut-cli。只要用 Python 生成草稿，用 pyJianYingDraft |
 
 工序、衔接方式和验收单在 [视频生产系统 v2.0](docs/视频生产系统-v2.md)。下面的表格仍是工具条目本身。
 
@@ -79,9 +80,9 @@
 │
 ├── 链 A  剪已有素材
 │   ├── 理解（faster-whisper / WhisperX / auto-editor）
-│   ├── 结构与剪辑（剪映、AutoCut、FunClip、CutVoke）
+│   ├── 结构与剪辑（剪映、AutoCut、FunClip、CutVoke、capcut-cli）
 │   ├── 增强（Video2X、字幕、授权范围内的换脸）
-│   └── 交付（FFmpeg、pyJianYingDraft）
+│   └── 交付（FFmpeg、pyJianYingDraft、capcut-cli）
 │
 ├── 链 B  生成镜头
 │   ├── 提示词与资产锁（学习文档 v0.1）
@@ -122,6 +123,10 @@
 | [剪灵/SoulCut](https://github.com/0xhappyboy/SoulCut/releases/latest) | 桌面 | 一款免费的非线性音视频编辑系统, 内置了多种视频特效（如特效、滤镜、转场和运镜效果）,并支持利用锚点、时间戳和关键帧实现线性动画功能, 支持LLM对时间线中轨道块的控制. | Windows/MacOS/Linux | 免费 | 7/10 |
 | [shortshort](https://www.shortshort.io/) | 网页 | 上传一段长视频（演讲、播客、课程），按完整句子选出 15–90 秒片段，跟随人脸重构为 9:16 竖屏并加逐词字幕，导出 1080×1920 MP4 | 网页 | 免费+付费 | 7/10 |
 | [Clipping AI](https://clippingai.org/) | 网页 | 浏览器端长访谈/播客高光切片工具：按语音转写自动挑片段、主动说话人追踪重构 9:16 竖屏、逐词字幕与按词微调起止，本地渲染导出 1080p 无水印 MP4 | 网页 | 免费+付费 | 7.5/10 |
+| [aiclip](https://clippingaifree.com/) | 网页 | 浏览器本地长视频切片：按响度峰值和场景切点给候选段，拖动重构 9:16，浏览器导出 720×1280；更长或更大的文件改出桌面 FFmpeg 命令。官网写明不做云端语音转写，零上传、免注册、无水印 | 网页 | 免费 | 7/10 |
+| [Marly](https://marly.studio/) | 网页 | 粘贴 Twitch / Kick / TikTok 回放或上传视频，切成带字幕的 9:16 短视频。官网写明 YouTube 链接暂停，需改传文件。游客每周 1 小时、免费导出带水印；去水印从 $9/月起 | 网页 | 免费+付费 | 7/10 |
+| [SpokesX](https://www.spokesx.com/) | 网页 | 品牌营销向的 AI 视频工作台：可复用虚拟演员、脚本或提示词出片。定价页写明没有免费成片额度，Starter 为 $49/月或年付 $420。社交发布按平台仍在测试。[/tools](https://www.spokesx.com/tools) 是免登录规划工具，定价页写明共 18 个，不是成片入口 | 网页 | 付费 | 7/10 |
+| [Shuffle](https://www.textshuffle.com/) | 网页 | 用短信对话来做帖子的社交助手。可把素材做成带字幕的短视频，Clipper 可从 Twitch 或 YouTube 长视频里挑竖屏片段，审核后再发布。Agent 连接说明在 https://www.textshuffle.com/mcp ，连接器地址是 https://app.addshuffle.com/api/v1/mcp | 网页 | 免费+点数 | 6.5/10 |
 
 #### 剪辑辅助提效（单点增强）
 
@@ -163,6 +168,9 @@
 | [即梦 AI](https://jimeng.jianying.com/) | 网页+移动 | 字节出品，视频生成与编辑，与剪映生态联动 | 网页/手机 | 免费+付费 | 7.5/10 |
 | [Deep Swap AI](https://deepswapai.io/ai-face-swap-video) | 网页 | 在线视频/图片换脸，同一视频最多可换 6 人，官网自述支持 HD/4K 输出，免注册可免费试用 | 网页 | 免费试用 | 6.5/10 |
 | [Hotel Lobby AI Trend](https://hotellobbyaitrend.com/) | 网页 | 上传两张正脸照片生成「酒店大堂」橙色录音棚双人对唱模板视频（含声音），9:16/16:9，另有 Alors on Danse 白棚模板 | 网页 | 付费 | 6/10 |
+| [LobbyClip](https://www.lobbyclip.com/) | 网页 | 两张照片生成双人模板短片，1–15 秒，480p $4.99、720p $8.99，无订阅。符合条件的 Google 账号可在北京时间 16:00 至次日 10:00 试用一次 3 秒 480p。生成时照片会送到 Kie.ai。只使用有权且经同意的照片 | 网页 | 付费 | 6/10 |
+| [Magic Hour Image-to-Video](https://magichour.ai/products/image-to-video) | 网页 | 上传一张图，可选运动提示词，下载 MP4。免注册可出 3 秒、480p、带水印预览，同一网络每天与其他工具共享 3 次。更长、更高清和 Kling、Veo 等模型要付费。官方图生视频 API 从每秒 $0.023 起 | 网页 | 免费+付费 | 7/10 |
+| [MartLLM](https://martllm.com/docs/mcp) | 托管 API+MCP | 付费的图像和视频模型网关，不是剪辑器，也不生成视频代码。公开地址 https://api.martllm.com/mcp/public 可不带密钥查模型和报价，不能生成。正式调用按模型计价，失败不计费 | 网页+MCP | 付费 | 6.5/10 |
 
 #### 工作流与效率工具
 
@@ -171,6 +179,7 @@
 | [FFmpeg](https://ffmpeg.org/) | 开源 | 视频处理底层工具之王，批量转换/压缩/处理 | 全平台 | 免费 | 7/10 |
 | [LosslessCut](https://github.com/mifi/lossless-cut) | 开源 | 无损视频剪切，快速剪辑，保留原始画质 | Win/Mac/Linux | 免费 | 7/10 |
 | [pyJianYingDraft](https://github.com/GuanYixuan/pyJianYingDraft) | 开源 | Python 剪映草稿生成及导出工具，构建全自动化视频剪辑/混剪流水线（4.9k Stars，2026-11-22 仍在更新） | Win/Mac/Linux | 免费 | 8/10 |
+| [capcut-cli](https://github.com/renezander030/capcut-cli) | 开源 CLI | 非官方命令行，直接读写本地 CapCut / 剪映草稿。可建项目、改字幕、切段、检查草稿，结果仍回剪映里打开编辑。`render` 只是 ffmpeg 低清预览，不是剪映成片。默认不上传；实验性的 `caption --cloud` 会把音频送到字节服务器。请用最新版，0.17.2 及更早的示例包可能带设备标识。与字节跳动无隶属。MIT。2026-12-28 查阅为 1437 Stars，npm 当前版 0.39.4 | Win/Mac/Linux | 免费 | 8.5/10 |
 | [HandBrake](https://handbrake.fr/) | 开源 | 视频压缩、格式转换，开源免费 | 全平台 | 免费 | 6.5/10 |
 | [CutVoke](https://github.com/frankShan001/CutVoke) | 开源 | 本地优先的桌面剪辑器，内置 MCP 服务，Claude Code / Codex / Cursor 可直接编辑真实多轨时间线（剪切、字幕、音频），之后人可在同一工程继续手动精修，全本地运行、无需 API Key（MIT） | Win/Mac/Linux | 免费 | 7.5/10 |
 
@@ -255,6 +264,7 @@
 | P1 | **OrkasVideoStudio** | 9/10 | 8.5/10 | Skills、CLI、MCP 都在，核心流程不要求 API Key | 把编排、生成、剪辑和交付检查接到同一条 Agent 流程 |
 | P1 | **video-shotcraft** | 9/10 | 8.5/10 | 给 Claude Code / Codex 的 Remotion 技能，含镜头配方和剪映导出 | 做可编辑的产品宣传片 |
 | P1 | **pyJianYingDraft** | 9/10 | 8/10 | Python 生成剪映草稿，适合把已经确定的切点送进剪映 | 批量混剪先出草稿，精修仍回剪映 |
+| P1 | **capcut-cli** | 9.5/10 | 8.5/10 | 命令行直接改本地剪映 / CapCut 草稿，JSON 进出，Agent 不用先开图形界面 | 先 `capcut info` 看草稿，再改字幕或切段，最后回剪映里看 |
 | P1 | **auto-editor** | 9.5/10 | 8.5/10 | 命令行按响度或运动量切第一遍，参数稳定，适合放进脚本 | 口播粗剪的第一刀，细剪仍交给 AutoCut 或剪映 |
 | P1 | **faster-whisper** | 9/10 | 8.5/10 | Python 转写接口明确，是字幕和按文字剪辑的上游 | 先出带时间码的文字，再决定用哪一个剪辑器 |
 | P1 | **Revideo** | 9.5/10 | 9/10 | 服务端/批量渲染定位清楚，适合接入后端任务队列 | 做参数化短视频、批量广告、自动化运营素材 |
@@ -270,7 +280,7 @@
 
 | 工具 | AI Coding 适配度 | 推荐指数 | 更适合的使用方式 |
 |:---|:---:|:---:|:---|
-| 剪映/CapCut | 4/10 | 9/10 | 直接作为消费级/运营级 AI 剪辑工具使用 |
+| 剪映/CapCut | 4/10 | 9/10 | 图形界面直接给人用。要让 Agent 改本地草稿，用 capcut-cli 或 pyJianYingDraft，不要去改剪映本身 |
 | Descript | 5/10 | 8.5/10 | 适合口播、播客、文本编辑视频，不适合深度源码改造 |
 | Runway / Pika / 可灵 | 4/10 | 8/10 | 模型本身仍不做源码级改造。README 已记录官方 MCP 或插件，Agent 按那些地址下单，当作生成上游 |
 | 即梦 | 4/10 | 7.5/10 | 与剪映生态联动的生成上游。本仓库没有它的官方 MCP 地址，不要自行编一个 |
@@ -303,7 +313,8 @@
 | **服务端批量生成短视频** | Revideo / Remotion + 队列系统 + 对象存储 |
 | **AI Agent 自动写视频页面并导出** | Hyperframes + LLM + HTML/CSS 模板库 |
 | **电影级短剧（用提示词生成镜头）** | 先读 [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md)，按 [配方 C](docs/视频生产系统-v2.md#recipe-c) 衔接；完整电影 skill 和小云雀一类平台先不装 |
-| **长视频切竖屏短视频** | Clips Kitty（本地）或 shortshort（上传） |
+| **长视频切竖屏短视频** | Clips Kitty（本地转写）或 shortshort（上传）。只要响度候选、不上传，用 aiclip。直播回放可看 Marly，注意免费导出带水印 |
+| **Agent 改剪映草稿** | capcut-cli；只要 Python 生成草稿用 pyJianYingDraft。精修仍回剪映 |
 | **口播先去停顿再精剪** | auto-editor + AutoCut 或 FunClip + 剪映 |
 | **营销素材模板化批量出片** | Creatomate / Shotstack / JSON2Video |
 
@@ -425,6 +436,7 @@ awesome-ai-video-editing/
 
 ---
 
+*2026-12-28：补入 capcut-cli，并处理当时仍开放的工具投稿。收录前按官网或官方仓库核对；投稿里的分数和未核实说法没有照抄。*
 *v2.0：2026-12-09。新增 [视频生产系统](docs/视频生产系统-v2.md)（决策、七段工序、四条配方、Agent 层），并补上理解层底座 faster-whisper、WhisperX、auto-editor。这三件的 Star 数是当日查阅 GitHub 页面的结果。旧名次表没有重打。学习文档 v0.1 正文未改。*
 *上一索引：2026-11-22。全量验活外链，修正二剪助手、度加剪辑与万兴喵影链接，删除随心剪，并新增 NarratoAI、OpenCreator、short-video-factory、Toonflow-app、pyJianYingDraft、video-shotcraft、OpenMotion（Star 数为 2026-11-22 实测）。*
 *整理者：AI 视频剪辑提效工具全景图谱项目*

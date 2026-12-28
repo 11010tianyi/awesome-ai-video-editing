@@ -242,8 +242,17 @@
 | CutVoke | https://github.com/frankShan001/CutVoke | Agent 层，MCP 编辑本地多轨时间线 |
 | Deep Swap AI | https://deepswapai.io/ai-face-swap-video | 工序 5，在线换脸。只在有授权的素材上使用 |
 | Hotel Lobby AI Trend | https://hotellobbyaitrend.com/ | 工序 5，双人模板视频，不是通用剪辑器 |
+| capcut-cli | https://github.com/renezander030/capcut-cli | 工序 3 和 6。非官方 CLI，读写本地剪映 / CapCut 草稿。2026-12-28 写入 |
+| Clipping AI | https://clippingai.org/ | 配方 B，浏览器里按转写切竖屏 |
+| aiclip | https://clippingaifree.com/ | 配方 B，本地响度候选，不做云端转写 |
+| Marly | https://marly.studio/ | 配方 B，直播回放切竖屏。免费导出带水印 |
+| SpokesX | https://www.spokesx.com/ | 工序 4，付费品牌视频工作台 |
+| Shuffle | https://www.textshuffle.com/ | 成片后的发布助手，带 MCP 说明 |
+| LobbyClip | https://www.lobbyclip.com/ | 工序 5，双人模板视频 |
+| Magic Hour Image-to-Video | https://magichour.ai/products/image-to-video | 链 B，图生视频预览 |
+| MartLLM | https://martllm.com/docs/mcp | 链 B，付费模型网关，先报价再生成 |
 
 ---
 
 *整理说明：基于公开网络检索、GitHub 趋势、领域常识汇编；链接与产品形态可能随时间变更，请以各项目官方页面为准。*  
-*排序总表最后更新：2025 年 1 月（2026-11-22 只验活链接）。上方 v2.0 附录写于 2026-12-09，没有重排名次。*
+*排序总表最后更新：2025 年 1 月（2026-11-22 只验活链接）。上方附录在 2026-12-09 写入，2026-12-28 补上其后进入 README 的条目，没有重排名次。*
