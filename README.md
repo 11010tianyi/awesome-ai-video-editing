@@ -113,6 +113,7 @@
 | [剪映/CapCut](https://www.capcut.com/) | 桌面+移动 | 字节出品，AI 图文成片、智能字幕、一键成片，国内短视频生态标配 | 全平台 | 免费 | 10/10 |
 | [videos.social](https://videos.social/?utm_source=11010tianyi-awesome-ai-video-editing&utm_medium=directory&utm_campaign=listing-wave-d) | 网页 | Turn blogs, PDFs, and prompts into editable faceless videos. Start free — 1 render included. | Web | Freemium | 8/10 |
 | [度加剪辑](https://aigc.baidu.com/) | 桌面+移动 | 百度出品，文字生成视频、智能素材匹配、AI 字幕 | Win/Mac/手机 | 免费 | 9/10 |
+| [净影 VidTidy](https://vidtidy.cn) | 网页 | 清理自有视频的硬字幕/水印/Logo，高清修复、文案提取、AI 图片/视频鉴伪（痕迹参考，非真伪证明）、老照片修复、证件照换底，共 13 个工具 | 网页 | Freemium（注册送 50 积分） | 7.5/10 |
 | [二剪助手](https://erjian.tsiji.com/) | 桌面+小程序 | 多视频混剪、批量组合、单视频重组，矩阵运营利器 | Win/Mac/网页 | 免费+付费 | 7.5/10 |
 | [NarratoAI](https://github.com/linyqh/NarratoAI) | 开源 | 利用 AI 大模型一键解说并剪辑视频，影视解说自动化（11.9k Stars，2026-11-21 仍在更新） | Win/Mac/Linux | 免费 | 8.5/10 |
 | [OpenCreator](https://github.com/krillinai/OpenCreator) | 开源 | 原 KrillinAI，120+ 语言视频翻译与配音，Agent 驱动的创作者 AI 工作台（14.4k Stars，2026-11-22 仍在更新） | Win/Mac/Linux | 免费 | 8.5/10 |
