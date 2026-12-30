@@ -226,7 +226,7 @@ function build() {
   const required = [
     ["index.html", "Awesome AI Video Editing"],
     ["index.html", "MoneyPrinterTurbo"],
-    ["index.html", "从「AI 剪辑提效」到「程序化视频生成」，双轨并行的视频生产力工具全景图谱"],
+    ["index.html", "先选生产链，再选工具"],
     ["index.html", "docs/AI电影短剧制作学习文档.html"],
     ["docs/AI电影短剧制作学习文档.html", "第 0 部分：先看地图"],
     ["docs/AI电影短剧制作学习文档.html", "完整电影 skill"],

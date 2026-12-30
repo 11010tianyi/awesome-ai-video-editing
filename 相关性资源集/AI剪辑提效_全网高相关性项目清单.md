@@ -243,7 +243,7 @@
 | MiniMax Design | https://design.minimaxi.com/ | 链 B 制片工作室 |
 | 海螺 AI | https://hailuoai.com/ | 链 B 生成上游 |
 | Vidu | https://www.vidu.cn/ | 链 B 生成上游 |
-| Luma | https://lumalabs.ai/ | 链 B 生成上游 |
+| Luma | https://lumalabs.ai/ | 链 B 生成上游。旧入口 Dream Machine 现指向同一产品 |
 | Pippit CLI | https://github.com/Pippit-dev/cli | 链 B，小云雀 / Pippit 的命令行和技能 |
 | RemakeThat | https://remakethat.com/ | 工序 4，爆款链接改写成无脸翻拍 |
 | Clips Kitty | https://github.com/ColinGPT9/clips-studio | 配方 B，本地长视频切竖屏 |

@@ -67,10 +67,10 @@
 | **生活 Vlog 创作者** | 快速出片、自动字幕、智能配乐 | 剪映 AI、度加剪辑、AutoCut |
 | **短视频矩阵运营** | 批量混剪、模板化生产、多平台适配 | 二剪助手、MoneyPrinterTurbo |
 | **知识类/教程博主** | 口播剪辑、字幕生成、内容结构化 | Descript、FunClip、Video-subtitle-master |
-| **影视后期爱好者** | 画质增强、风格迁移、特效合成 | Video2X、Runway、DaVinci Resolve AI |
+| **影视后期爱好者** | 画质增强、调色、换脸与模板特效 | Video2X、DaVinci Resolve、FaceFusion |
 | **开发者/技术创作者** | 数据视频、技术动画、批量生成、Agent 自动化 | Remotion、Motion Canvas、Hyperframes、Manim |
 | **电影级短剧初学者** | 学会改一镜提示词，并走简化短剧流 | [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) |
-| **短剧 / 影片制片** | 在一个项目里管剧本、角色、场景、分镜和成片 | 小云雀、即梦短剧工作室、Toonflow-app、LTX Studio、Google Flow |
+| **短剧 / 影片制片** | 在一个项目里管剧本、角色、场景、分镜和成片 | 见下方「AI 制片工作室」 |
 | **自动化/运营团队** | API 批量出片、模板化生产、CI 集成 | Revideo、Shotstack、Creatomate、FFmpeg |
 
 ---
@@ -89,7 +89,7 @@
 ├── 链 B  生成镜头
 │   ├── 提示词与资产锁（学习文档 v0.1）
 │   ├── AI 制片工作室（小云雀、即梦短剧工作室、Toonflow-app、LTX Studio、Google Flow、可灵 Canvas、Higgsfield Cinema Studio、MiniMax Design）
-│   └── 生成上游（Runway、Pika、可灵、即梦、海螺、Vidu、Luma）
+│   └── 生成上游（Runway、Pika、可灵、即梦、海螺、Vidu、Luma、Magic Hour、MartLLM）
 │
 ├── 链 C  代码生成
 │   ├── Remotion / Motion Canvas / Revideo / Manim
@@ -314,9 +314,10 @@
 |:---|:---:|:---:|:---|
 | 剪映/CapCut | 4/10 | 9/10 | 图形界面直接给人用。要让 Agent 改本地草稿，用 capcut-cli 或 pyJianYingDraft，不要去改剪映本身 |
 | Descript | 5/10 | 8.5/10 | 适合口播、播客、文本编辑视频，不适合深度源码改造 |
-| Runway / Pika / 可灵 | 4/10 | 8/10 | 模型本身仍不做源码级改造。README 已记录官方 MCP 或插件，Agent 按那些地址下单，当作生成上游 |
-| 即梦 / 即梦短剧工作室 | 4/10 | 7.5/10 | 与剪映生态联动。单镜生成和短剧项目都在即梦里。本仓库没有它的官方 MCP 地址，不要自行编一个 |
-| 小云雀 / LTX Studio / Google Flow / MiniMax Design / 海螺 / Vidu / Luma | 4/10 | 7.5/10 | 闭源平台，按官网使用。Google Flow 没有查到官方专用 API。海螺、Vidu、Luma 这次也没有写入未核对的 MCP 地址 |
+| Runway / Pika / 可灵 | 4/10 | 8/10 | 生成上游。模型本身仍不做源码级改造。README 已记录官方 MCP 或插件，Agent 按那些地址下单 |
+| 即梦 AI | 4/10 | 7.5/10 | 生成上游，与剪映生态联动。短剧项目走即梦短剧工作室。本仓库没有它的官方 MCP 地址，不要自行编一个 |
+| 海螺 / Vidu / Luma | 4/10 | 7.5/10 | 生成上游，按官网使用。这次没有写入未核对的 MCP 地址 |
+| 小云雀 / 即梦短剧工作室 / LTX Studio / Google Flow / 可灵 Canvas / MiniMax Design | 4/10 | 7.5/10 | 闭源制片工作室，按官网使用。Google Flow 没有查到官方专用 API。小云雀的命令行见 Pippit CLI |
 | Higgsfield | 5/10 | 7.5/10 | 有官方 MCP，地址见 Cinema Studio 行。Agent 按该地址下单，不改它的源码 |
 | Toonflow-app | 8/10 | 8.5/10 | 开源，官方 README 写明支持 MCP 与 A2A。适合本地管剧本、分镜和角色。本仓库没有另记 MCP 地址 |
 | Pippit CLI | 7.5/10 | 7/10 | 小云雀 / Pippit 的命令行和技能。要登录和积分。参数以当时的 `--help` 为准 |
@@ -343,7 +344,7 @@
 | **短视频矩阵批量生产** | MoneyPrinterTurbo（生成）+ 二剪助手（混剪） |
 | **知识类/口播内容** | Descript（文本剪辑）+ Video-subtitle-master（字幕） |
 | **影视后期/画质修复** | DaVinci Resolve（剪辑调色）+ Video2X（画质增强） |
-| **创意特效/换脸** | FaceFusion/Roop（换脸）+ Runway（特效合成） |
+| **创意特效/换脸** | FaceFusion/Roop（换脸）。模板短片用 Hotel Lobby AI Trend 或 LobbyClip。出镜头走下方「生成上游」 |
 | **React 开发者做数据视频/广告模板** | Remotion + FFmpeg + Lambda/队列渲染 |
 | **技术动画、架构演示、算法讲解** | Motion Canvas 或 Manim Community |
 | **服务端批量生成短视频** | Revideo / Remotion + 队列系统 + 对象存储 |
