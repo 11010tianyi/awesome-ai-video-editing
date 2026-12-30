@@ -1,6 +1,6 @@
 # Awesome AI Video Editing
 
-> v2.0（2026-12-09）：先选生产链，再选工具。三条链、七段工序和四条配方写在 [视频生产系统 v2.0](docs/视频生产系统-v2.md)。
+> v2.0（2026-12-09）：先选生产链，再选工具。三条链、七段工序和四条配方写在 [视频生产系统 v2.0](docs/视频生产系统-v2.md)。2026-12-30 把链 B 拆成「AI 制片工作室」和「生成上游」。
 
 ---
 
@@ -11,6 +11,7 @@
 | 口播、Vlog，素材已经拍完 | 剪已有素材 | [生产系统 · 配方 A](docs/视频生产系统-v2.md#recipe-a) | 剪映；按字幕删句子用 AutoCut 或 FunClip |
 | 长视频要切成竖屏短视频 | 剪已有素材 | [生产系统 · 配方 B](docs/视频生产系统-v2.md#recipe-b) | 本地用 Clips Kitty，上传用 shortshort |
 | 画面还不存在，要做电影级短剧 | 生成镜头 | [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) | 先写一镜提示词；完整 skill 先不装 |
+| 要在一个项目里管剧本、角色、分镜和成片 | 生成镜头 | [生产系统 · 配方 C](docs/视频生产系统-v2.md#recipe-c) | 先看学习文档。国内短剧平台看小云雀或即梦短剧工作室；要开源本地部署看 Toonflow-app |
 | 同一模板要换数据反复出片 | 代码生成 | [demo/remotion](demo/remotion/README.md) | Remotion |
 | 要让 Agent 改一条真实时间线 | 剪已有素材 + Agent 层 | [生产系统 · Agent 层](docs/视频生产系统-v2.md#agent-layer) | CutVoke |
 | 要让 Agent 改剪映 / CapCut 自己的草稿 | 剪已有素材 + Agent 层 | [生产系统 · Agent 层](docs/视频生产系统-v2.md#agent-layer) | capcut-cli。只要用 Python 生成草稿，用 pyJianYingDraft |
@@ -26,7 +27,7 @@
 - **AI 剪辑提效**：自动剪辑、字幕生成、批量处理、画质增强、特效合成等——用 AI 更快地处理「已有素材」
 - **程序化视频生成**：用代码、数据、模板从零生成视频帧与成片——让开发者和 AI Agent 直接生产视频
 - **AI Coding 适配度**：评估每个工具是否适合被 AI coding 工具（Codex / Cursor / Claude Code 等）二次开发或自动化串联
-- **电影级短剧入门**：给初学者的学习路径，讲怎么写一镜提示词、怎么走简化短剧流。完整电影 skill 和小云雀一类平台只作地图，文档写明现在先不装。见 [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md)（v0.1，写于 2026-11-07）
+- **电影级短剧入门**：给初学者的学习路径，讲怎么写一镜提示词、怎么走简化短剧流。完整电影 skill 仍按学习文档先不装。小云雀一类制片平台已经写进下面的链 B 表，初学仍先走单镜，不默认登录。见 [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md)（v0.1，写于 2026-11-07）
 
 **目标**：帮助不同背景的用户找到适合自己工作流程的视频生产工具，实现从「手动剪辑」到「智能协作」或「代码驱动」的效率跃升。
 
@@ -37,7 +38,7 @@
 | 文档 | 读者 | 里面有什么 |
 |:---|:---|:---|
 | [视频生产系统 v2.0](docs/视频生产系统-v2.md) | 已经打开仓库、要决定走哪条链的人 | 2026-12-09。决策表、七段工序、四条配方、Agent 层，以及哪份旧文档仍然有效 |
-| [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) | 刚开始用 AI 做电影级短剧的初学者 | v0.1（2026-11-07）。按最小知识集讲单镜提示词、资产锁和简化四阶段流程，并写明完整电影 skill 与小云雀一类平台先不装、用到再查原文。v2.0 没有改这篇正文 |
+| [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) | 刚开始用 AI 做电影级短剧的初学者 | v0.1（2026-11-07）。按最小知识集讲单镜提示词、资产锁和简化四阶段流程，并写明完整电影 skill 与小云雀一类平台先不装、用到再查原文。正文仍未改。平台条目见下方「AI 制片工作室」 |
 | [Remotion 最小知识集学习手册](demo/remotion/最小知识集学习手册.md) | 想用 React 做程序化视频的开发者 | 配合可运行示例 [demo/remotion](demo/remotion/README.md) |
 | [Hyperframes 最小知识集学习手册](demo/hyperframes/最小知识集学习手册.md) | 想用 HTML 渲染视频的开发者 | 配合可运行示例 [demo/hyperframes](demo/hyperframes/README.md) |
 
@@ -55,7 +56,7 @@
 
 > **交界地带**：FFmpeg 是这两个赛道共同依赖的底层基础设施；MoviePy 处在中间层，既能脚本化剪辑已有素材，也能通过文本、图形、图片序列合成新视频。
 >
-> **第三条链**：生成镜头。原料是提示词和参考图，工序在 [视频生产系统 v2.0](docs/视频生产系统-v2.md) 的配方 C，提示词规则在学习文档 v0.1。它不进这张对照表。
+> **第三条链**：生成镜头。原料是提示词、参考图和剧本。一个项目里管剧本、角色、分镜和成片的，是 AI 制片工作室；只出单镜或短片段的，是生成上游。工序在 [视频生产系统 v2.0](docs/视频生产系统-v2.md) 的配方 C，提示词规则在学习文档 v0.1。它不进这张对照表。
 
 ---
 
@@ -66,9 +67,10 @@
 | **生活 Vlog 创作者** | 快速出片、自动字幕、智能配乐 | 剪映 AI、度加剪辑、AutoCut |
 | **短视频矩阵运营** | 批量混剪、模板化生产、多平台适配 | 二剪助手、MoneyPrinterTurbo |
 | **知识类/教程博主** | 口播剪辑、字幕生成、内容结构化 | Descript、FunClip、Video-subtitle-master |
-| **影视后期爱好者** | 画质增强、风格迁移、特效合成 | Video2X、Runway、DaVinci Resolve AI |
+| **影视后期爱好者** | 画质增强、调色、换脸与模板特效 | Video2X、DaVinci Resolve、FaceFusion |
 | **开发者/技术创作者** | 数据视频、技术动画、批量生成、Agent 自动化 | Remotion、Motion Canvas、Hyperframes、Manim |
 | **电影级短剧初学者** | 学会改一镜提示词，并走简化短剧流 | [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md) |
+| **短剧 / 影片制片** | 在一个项目里管剧本、角色、场景、分镜和成片 | 见下方「AI 制片工作室」 |
 | **自动化/运营团队** | API 批量出片、模板化生产、CI 集成 | Revideo、Shotstack、Creatomate、FFmpeg |
 
 ---
@@ -86,8 +88,8 @@
 │
 ├── 链 B  生成镜头
 │   ├── 提示词与资产锁（学习文档 v0.1）
-│   ├── 开源短剧工程（Toonflow-app）
-│   └── 生成上游（Runway、Pika、可灵、即梦）
+│   ├── AI 制片工作室（小云雀、即梦短剧工作室、Toonflow-app、LTX Studio、Google Flow、可灵 Canvas、Higgsfield Cinema Studio、MiniMax Design）
+│   └── 生成上游（Runway、Pika、可灵、即梦、海螺、Vidu、Luma、Magic Hour、MartLLM）
 │
 ├── 链 C  代码生成
 │   ├── Remotion / Motion Canvas / Revideo / Manim
@@ -117,7 +119,6 @@
 | [NarratoAI](https://github.com/linyqh/NarratoAI) | 开源 | 利用 AI 大模型一键解说并剪辑视频，影视解说自动化（11.9k Stars，2026-11-21 仍在更新） | Win/Mac/Linux | 免费 | 8.5/10 |
 | [OpenCreator](https://github.com/krillinai/OpenCreator) | 开源 | 原 KrillinAI，120+ 语言视频翻译与配音，Agent 驱动的创作者 AI 工作台（14.4k Stars，2026-11-22 仍在更新） | Win/Mac/Linux | 免费 | 8.5/10 |
 | [short-video-factory](https://github.com/YILS-LIN/short-video-factory) | 开源 | 一键生成产品营销与泛内容短视频，AI 批量自动剪辑，跨平台桌面端（6.2k Stars，2025-07 建仓，2026-11-21 仍在更新） | Win/Mac/Linux | 免费 | 8/10 |
-| [Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) | 开源 | 短剧、漫剧制作工具，集成剧本创作、智能分镜、角色与场景资产管理与视频生成（22.4k Stars，2026-01 建仓，2026-11-22 仍在更新） | Win/Mac/Linux | 免费 | 8.5/10 |
 | [RemakeThat](https://remakethat.com/) | 网页 | 爆款视频改写带货：粘贴 TikTok/Facebook 爆款链接，AI 写原创脚本并生成无脸 AI 达人翻拍 | Web | 付费 | 7.5/10 |
 | [Clips Kitty](https://github.com/ColinGPT9/clips-studio) | 开源 | 把长视频和 Twitch/Kick/YouTube 直播回放切成带字幕的 9:16 竖屏短视频：本地 Whisper 转写、本地大模型挑选高光、说话人跟踪裁切，全部在自己电脑上运行（AGPL-3.0） | Windows | 免费 | 8/10 |
 | [剪灵/SoulCut](https://github.com/0xhappyboy/SoulCut/releases/latest) | 桌面 | 一款免费的非线性音视频编辑系统, 内置了多种视频特效（如特效、滤镜、转场和运镜效果）,并支持利用锚点、时间戳和关键帧实现线性动画功能, 支持LLM对时间线中轨道块的控制. | Windows/MacOS/Linux | 免费 | 7/10 |
@@ -158,19 +159,15 @@
 
 #### AI 特效与合成
 
+换脸和模板特效留在这里。Runway、Pika、可灵、即梦、Magic Hour、MartLLM 已改到下方「生成镜头 · 生成上游」。
+
 | 工具 | 类型 | 核心能力 | 平台 | 价格 | 相关性 |
 |:---|:---|:---|:---|:---|:---:|
 | [FaceFusion](https://github.com/facefusion/facefusion) | 开源 | AI 换脸+人脸增强，效果惊艳，支持图片/视频换脸 | Win/Mac/Linux | 免费 | 9/10 |
 | [Roop](https://github.com/s0md3v/roop) | 开源 | 单图换脸工具，操作简单，效果自然 | Win/Mac/Linux | 免费 | 8/10 |
-| [Runway Gen-2/3](https://runwayml.com/) | 网页 | AI 视频生成与编辑标杆，文本生成视频、绿幕抠像、视频延长；Agent/MCP：https://runway.com/mcp | 网页 | 付费 | 8.5/10 |
-| [Pika Labs](https://pika.art/) | 网页 | 视频生成、风格转换、视频延长，创意特效；Agent/MCP：https://creation.pika.art/mcp | 网页 | 免费+付费 | 8.5/10 |
-| [可灵 AI](https://klingai.com/) | 网页+移动 | 快手可灵，国产视频生成强者，图生视频、视频编辑；Agent/MCP：https://github.com/klingai-tech/claude-plugin（官方 Claude Code 插件）、https://kling.ai/mcp/plugin（全球）、https://klingai.com/mcp/plugin（中国区） | 网页/手机 | 免费+付费 | 8/10 |
-| [即梦 AI](https://jimeng.jianying.com/) | 网页+移动 | 字节出品，视频生成与编辑，与剪映生态联动 | 网页/手机 | 免费+付费 | 7.5/10 |
 | [Deep Swap AI](https://deepswapai.io/ai-face-swap-video) | 网页 | 在线视频/图片换脸，同一视频最多可换 6 人，官网自述支持 HD/4K 输出，免注册可免费试用 | 网页 | 免费试用 | 6.5/10 |
 | [Hotel Lobby AI Trend](https://hotellobbyaitrend.com/) | 网页 | 上传两张正脸照片生成「酒店大堂」橙色录音棚双人对唱模板视频（含声音），9:16/16:9，另有 Alors on Danse 白棚模板 | 网页 | 付费 | 6/10 |
 | [LobbyClip](https://www.lobbyclip.com/) | 网页 | 两张照片生成双人模板短片，1–15 秒，480p $4.99、720p $8.99，无订阅。符合条件的 Google 账号可在北京时间 16:00 至次日 10:00 试用一次 3 秒 480p。生成时照片会送到 Kie.ai。只使用有权且经同意的照片 | 网页 | 付费 | 6/10 |
-| [Magic Hour Image-to-Video](https://magichour.ai/products/image-to-video) | 网页 | 上传一张图，可选运动提示词，下载 MP4。免注册可出 3 秒、480p、带水印预览，同一网络每天与其他工具共享 3 次。更长、更高清和 Kling、Veo 等模型要付费。官方图生视频 API 从每秒 $0.023 起 | 网页 | 免费+付费 | 7/10 |
-| [MartLLM](https://martllm.com/docs/mcp) | 托管 API+MCP | 付费的图像和视频模型网关，不是剪辑器，也不生成视频代码。公开地址 https://api.martllm.com/mcp/public 可不带密钥查模型和报价，不能生成。正式调用按模型计价，失败不计费 | 网页+MCP | 付费 | 6.5/10 |
 
 #### 工作流与效率工具
 
@@ -185,7 +182,42 @@
 
 ---
 
-### 二、程序化视频生成
+### 二、生成镜头
+
+链 B。原料是提示词、参考图或剧本。先分清两件事：制片工作室在一个项目里管剧本、角色、场景、分镜和成片；生成上游负责把一镜或一段画面做出来。初学仍按学习文档先写一镜，不默认登录完整平台。下列条目按 2026-12-30 官网或官方仓库核对。相关性是编辑判断，没有并进旧名次表。
+
+#### AI 制片工作室
+
+| 工具 | 类型 | 核心能力 | 平台 | 价格 | 相关性 |
+|:---|:---|:---|:---|:---|:---:|
+| [小云雀](https://www.xiaoyunque.com/) | 网页 | 抖音旗下内容创作 Agent。短剧 Agent 从剧本推进到角色、场景、分镜和成片，手册写明最长 10 万字剧本，并有资产画布、3D 导演台和智能预演。网页入口也写在手册里的 xiaoyunque.jianying.com。要登录和积分。命令行与技能见 [Pippit-dev/cli](https://github.com/Pippit-dev/cli)（MIT，2026-12-30 为 27 Stars），含 `xyq-short-drama-skill`。学习文档仍约定初学先不登录 | 网页 | 积分制 | 8.5/10 |
+| [即梦短剧工作室](https://jimeng.jianying.com/tutorials/drama-studio/product-manual) | 网页 | 即梦里的短剧项目：从灵感、小说或已有剧本出发，在同一项目里做剧本、角色与场景、分镜、视频和后期。官方手册还写了 3D 导演台、智能预演、重制转绘和剪辑工作台。和剪映同一生态。单镜生成仍用下面的即梦 AI。本仓库没有它的官方 MCP 地址 | 网页 | 以官网为准 | 8.5/10 |
+| [Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) | 开源 | 短剧、漫剧制作：剧本、分镜、角色与场景资产、3D 白模预演和按镜头生成。官方 README 写明可本地部署，并支持 MCP 与 A2A；本仓库没有另记一个 MCP 地址。MIT。2026-12-30 查阅为 25828 Stars，仓库 2026-01 建立，当日仍有推送 | Win/Mac/Linux | 免费 | 8.5/10 |
+| [LTX Studio](https://ltx.io/studio) | 网页 | 官方定位是给影片、广告和创意团队的创作工作室。可从剧本生成场景和分镜，用 Elements 保存角色、物体和场景。定价页写明免费档一次性 800 积分、仅个人使用；Lite 月付 $15；Elements、AI 分镜和商用授权从 Standard 月付 $35 起；Pro 月付 $125 | 网页 | 免费+付费 | 8/10 |
+| [Google Flow](https://flow.google.com/) | 网页+移动 | Google 的 AI 制片工作室，模型是 Veo 3.1、Gemini Omni 和 Nano Banana。有角色、素材、Scenebuilder、Agent，以及 Storyboard Studio。未订阅每天 50 积分；Google AI Plus 为 $4.99/月。须年满 18 岁。支持地区名单含香港、澳门、台湾，不含中国大陆；帮助页写明 VPN 不能打开未支持地区。没有查到 Google 公布的 Flow 专用 API | 网页/手机 | 免费+付费 | 7.5/10 |
+| [可灵 Canvas](https://klingai.com/canvas/) | 网页 | 可灵的项目画布。官网写明可与 Agent 一起写剧本，生成图片、视频和分镜，再多轮后期。中国区入口是灵动画布，页面列出故事分镜、多视角分镜。单镜生成仍用下面的可灵 AI | 网页 | 以官网为准 | 8/10 |
+| [Higgsfield Cinema Studio](https://higgsfield.ai/cinema-studio) | 网页 | Higgsfield 的单场执导工作台。官方指南写明可用角色、产品、地点参考，并控制类型、镜头、光线和表演；网页单次最长 30 秒、最高 1080p。整站还有更多模型。Agent 接口见 https://higgsfield.ai/mcp ，连接地址是 https://mcp.higgsfield.ai/mcp ，帮助页写明需要有效订阅 | 网页 | 以官网为准 | 7.5/10 |
+| [MiniMax Design](https://design.minimaxi.com/) | 桌面 | MiniMax 的多模态创作工作室，国内站 design.minimaxi.com，海外站 design.minimax.io。官网写明脚本、分镜、图片、视频、音乐和剪辑在同一块画布上，适用场景包括短剧全流程。桌面端。海螺是下面的生成入口，不是这个工作室 | 桌面 | 以官网为准 | 8/10 |
+
+#### 生成上游
+
+这些工具负责出镜头或短片段。它们可以给制片工作室供片，本身不代替剧本、角色和分镜管理。
+
+| 工具 | 类型 | 核心能力 | 平台 | 价格 | 相关性 |
+|:---|:---|:---|:---|:---|:---:|
+| [Runway](https://runwayml.com/) | 网页 | 生成媒体平台。官网写明有 Runway Agent，并可调用自家模型和 Kling、Seedance 等第三方模型。Agent/MCP：https://runway.com/mcp 。项目级剧本和角色管理没有写在这次核对的首页上 | 网页 | 付费 | 8.5/10 |
+| [Pika](https://pika.art/) | 网页 | 视频、图片和声音的创作工作台。官网有 Video Studio、Character Studio，并写明可保存角色后反复使用。Agent/MCP：https://creation.pika.art/mcp | 网页 | 免费+付费 | 8.5/10 |
+| [可灵 AI](https://klingai.com/) | 网页+移动 | 快手可灵。文生视频、图生视频、视频编辑。要在一个项目里写剧本和分镜，用上面的可灵 Canvas。Agent/MCP：https://github.com/klingai-tech/claude-plugin（官方 Claude Code 插件）、https://kling.ai/mcp/plugin（全球）、https://klingai.com/mcp/plugin（中国区） | 网页/手机 | 免费+付费 | 8/10 |
+| [即梦 AI](https://jimeng.jianying.com/) | 网页+移动 | 字节的 Seedance 官方平台，视频生成与编辑，与剪映生态联动。短剧项目走上面的即梦短剧工作室。本仓库没有它的官方 MCP 地址 | 网页/手机 | 免费+付费 | 7.5/10 |
+| [海螺 AI](https://hailuoai.com/) | 网页 | MiniMax 的视频生成入口，国内站 hailuoai.com，海外站 hailuoai.video。首页主打 MiniMax 视频和图像模型。要把剧本、分镜和剪辑放进同一条链路，用上面的 MiniMax Design | 网页 | 以官网为准 | 7.5/10 |
+| [Vidu](https://www.vidu.cn/) | 网页 | 视频生成，支持文生、图生和参考生视频。国内站 vidu.cn，国际站 vidu.com。官网问答写明有免费积分，并提到 Storyboard。短剧成片接口在 Vidu API 文档里，消费端首页仍是生成器 | 网页 | 免费+付费 | 7.5/10 |
+| [Luma](https://lumalabs.ai/) | 网页 | 创作 Agent 平台。官网写明 Ray 3.2 可做逐帧控制和跨镜头连续性，也可调用 Seedance、Kling、Veo、MiniMax 等模型。旧入口 Dream Machine 现指向同一产品。这次核对的首页没有把整部剧本拆成短剧项目。定价页个人档从每月 $30 起 | 网页 | 付费 | 7/10 |
+| [Magic Hour Image-to-Video](https://magichour.ai/products/image-to-video) | 网页 | 上传一张图，可选运动提示词，下载 MP4。免注册可出 3 秒、480p、带水印预览，同一网络每天与其他工具共享 3 次。更长、更高清和 Kling、Veo 等模型要付费。官方图生视频 API 从每秒 $0.023 起 | 网页 | 免费+付费 | 7/10 |
+| [MartLLM](https://martllm.com/docs/mcp) | 托管 API+MCP | 付费的图像和视频模型网关，不是剪辑器，也不生成视频代码。公开地址 https://api.martllm.com/mcp/public 可不带密钥查模型和报价，不能生成。正式调用按模型计价，失败不计费 | 网页+MCP | 付费 | 6.5/10 |
+
+---
+
+### 三、程序化视频生成
 
 #### 代码生成视频核心框架（强烈推荐）
 
@@ -282,8 +314,13 @@
 |:---|:---:|:---:|:---|
 | 剪映/CapCut | 4/10 | 9/10 | 图形界面直接给人用。要让 Agent 改本地草稿，用 capcut-cli 或 pyJianYingDraft，不要去改剪映本身 |
 | Descript | 5/10 | 8.5/10 | 适合口播、播客、文本编辑视频，不适合深度源码改造 |
-| Runway / Pika / 可灵 | 4/10 | 8/10 | 模型本身仍不做源码级改造。README 已记录官方 MCP 或插件，Agent 按那些地址下单，当作生成上游 |
-| 即梦 | 4/10 | 7.5/10 | 与剪映生态联动的生成上游。本仓库没有它的官方 MCP 地址，不要自行编一个 |
+| Runway / Pika / 可灵 | 4/10 | 8/10 | 生成上游。模型本身仍不做源码级改造。README 已记录官方 MCP 或插件，Agent 按那些地址下单 |
+| 即梦 AI | 4/10 | 7.5/10 | 生成上游，与剪映生态联动。短剧项目走即梦短剧工作室。本仓库没有它的官方 MCP 地址，不要自行编一个 |
+| 海螺 / Vidu / Luma | 4/10 | 7.5/10 | 生成上游，按官网使用。这次没有写入未核对的 MCP 地址 |
+| 小云雀 / 即梦短剧工作室 / LTX Studio / Google Flow / 可灵 Canvas / MiniMax Design | 4/10 | 7.5/10 | 闭源制片工作室，按官网使用。Google Flow 没有查到官方专用 API。小云雀的命令行见 Pippit CLI |
+| Higgsfield | 5/10 | 7.5/10 | 有官方 MCP，地址见 Cinema Studio 行。Agent 按该地址下单，不改它的源码 |
+| Toonflow-app | 8/10 | 8.5/10 | 开源，官方 README 写明支持 MCP 与 A2A。适合本地管剧本、分镜和角色。本仓库没有另记 MCP 地址 |
+| Pippit CLI | 7.5/10 | 7/10 | 小云雀 / Pippit 的命令行和技能。要登录和积分。参数以当时的 `--help` 为准 |
 | DaVinci Resolve | 5.5/10 | 8/10 | 专业后期与调色强，但 AI coding 改造门槛高 |
 
 ### AI Coding 选型优先级（程序化视频生成）
@@ -307,12 +344,13 @@
 | **短视频矩阵批量生产** | MoneyPrinterTurbo（生成）+ 二剪助手（混剪） |
 | **知识类/口播内容** | Descript（文本剪辑）+ Video-subtitle-master（字幕） |
 | **影视后期/画质修复** | DaVinci Resolve（剪辑调色）+ Video2X（画质增强） |
-| **创意特效/换脸** | FaceFusion/Roop（换脸）+ Runway（特效合成） |
+| **创意特效/换脸** | FaceFusion/Roop（换脸）。模板短片用 Hotel Lobby AI Trend 或 LobbyClip。出镜头走下方「生成上游」 |
 | **React 开发者做数据视频/广告模板** | Remotion + FFmpeg + Lambda/队列渲染 |
 | **技术动画、架构演示、算法讲解** | Motion Canvas 或 Manim Community |
 | **服务端批量生成短视频** | Revideo / Remotion + 队列系统 + 对象存储 |
 | **AI Agent 自动写视频页面并导出** | Hyperframes + LLM + HTML/CSS 模板库 |
-| **电影级短剧（用提示词生成镜头）** | 先读 [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md)，按 [配方 C](docs/视频生产系统-v2.md#recipe-c) 衔接；完整电影 skill 和小云雀一类平台先不装 |
+| **电影级短剧（用提示词生成镜头）** | 先读 [AI电影短剧制作学习文档](docs/AI电影短剧制作学习文档.md)，按 [配方 C](docs/视频生产系统-v2.md#recipe-c) 衔接；完整电影 skill 先不装。要平台管整部剧，再打开「AI 制片工作室」 |
+| **短剧从剧本做到成片** | 国内平台用小云雀或即梦短剧工作室；要开源本地部署用 Toonflow-app。单镜仍可用可灵、即梦、海螺、Vidu、Runway |
 | **长视频切竖屏短视频** | Clips Kitty（本地转写）或 shortshort（上传）。只要响度候选、不上传，用 aiclip。直播回放可看 Marly，注意免费导出带水印 |
 | **Agent 改剪映草稿** | capcut-cli；只要 Python 生成草稿用 pyJianYingDraft。精修仍回剪映 |
 | **口播先去停顿再精剪** | auto-editor + AutoCut 或 FunClip + 剪映 |
@@ -345,7 +383,7 @@
 1. 先分清剪辑和生成，确认自己走四条路线里的哪一条
 2. 吃透单镜提示词：资产锁、每镜重申、一次只选一种运镜
 3. 按简化流程做：锁故事和定装，逐镜生成，单镜通过后再合成
-4. 完整电影 skill（Hell Grind / CINEDANCE）和小云雀一类平台先建立地图；文档写明现在先不装、不默认登录
+4. 完整电影 skill（Hell Grind / CINEDANCE）先建立地图；文档写明现在先不装。小云雀一类平台已列入「AI 制片工作室」，初学仍不默认登录
 
 ---
 
@@ -436,6 +474,7 @@ awesome-ai-video-editing/
 
 ---
 
+*2026-12-30：链 B 新增「AI 制片工作室」和「生成上游」。补入小云雀、即梦短剧工作室、LTX Studio、Google Flow、可灵 Canvas、Higgsfield Cinema Studio、MiniMax Design、海螺、Vidu、Luma。Toonflow-app 从智能剪辑改到制片工作室。Runway、Pika、可灵、即梦、Magic Hour、MartLLM 从特效与合成改到生成上游。学习文档 v0.1 正文未改。*
 *2026-12-28：补入 capcut-cli，并处理当时仍开放的工具投稿。收录前按官网或官方仓库核对；投稿里的分数和未核实说法没有照抄。*
 *v2.0：2026-12-09。新增 [视频生产系统](docs/视频生产系统-v2.md)（决策、七段工序、四条配方、Agent 层），并补上理解层底座 faster-whisper、WhisperX、auto-editor。这三件的 Star 数是当日查阅 GitHub 页面的结果。旧名次表没有重打。学习文档 v0.1 正文未改。*
 *上一索引：2026-11-22。全量验活外链，修正二剪助手、度加剪辑与万兴喵影链接，删除随心剪，并新增 NarratoAI、OpenCreator、short-video-factory、Toonflow-app、pyJianYingDraft、video-shotcraft、OpenMotion（Star 数为 2026-11-22 实测）。*
