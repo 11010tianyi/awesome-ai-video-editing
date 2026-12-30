@@ -233,7 +233,18 @@
 | NarratoAI | https://github.com/linyqh/NarratoAI | 工序 4，解说并剪辑 |
 | OpenCreator | https://github.com/krillinai/OpenCreator | 工序 4，翻译与配音 |
 | short-video-factory | https://github.com/YILS-LIN/short-video-factory | 工序 4，营销短视频批量出 |
-| Toonflow-app | https://github.com/HBAI-Ltd/Toonflow-app | 链 B，剧本、分镜、角色与场景 |
+| Toonflow-app | https://github.com/HBAI-Ltd/Toonflow-app | 链 B 制片工作室，剧本、分镜、角色与场景。2026-12-30 从智能剪辑改到这里 |
+| 小云雀 | https://www.xiaoyunque.com/ | 链 B 制片工作室，短剧 Agent |
+| 即梦短剧工作室 | https://jimeng.jianying.com/tutorials/drama-studio/product-manual | 链 B 制片工作室。即梦 AI 仍是生成上游 |
+| LTX Studio | https://ltx.io/studio | 链 B 制片工作室 |
+| Google Flow | https://flow.google.com/ | 链 B 制片工作室。支持地区不含中国大陆 |
+| 可灵 Canvas | https://klingai.com/canvas/ | 链 B 制片工作室。可灵 AI 仍是生成上游 |
+| Higgsfield Cinema Studio | https://higgsfield.ai/cinema-studio | 链 B 制片工作室，单场执导 |
+| MiniMax Design | https://design.minimaxi.com/ | 链 B 制片工作室 |
+| 海螺 AI | https://hailuoai.com/ | 链 B 生成上游 |
+| Vidu | https://www.vidu.cn/ | 链 B 生成上游 |
+| Luma | https://lumalabs.ai/ | 链 B 生成上游 |
+| Pippit CLI | https://github.com/Pippit-dev/cli | 链 B，小云雀 / Pippit 的命令行和技能 |
 | RemakeThat | https://remakethat.com/ | 工序 4，爆款链接改写成无脸翻拍 |
 | Clips Kitty | https://github.com/ColinGPT9/clips-studio | 配方 B，本地长视频切竖屏 |
 | 剪灵/SoulCut | https://github.com/0xhappyboy/SoulCut/releases/latest | 工序 3，带时间线的桌面剪辑，可让 LLM 控制轨道块 |
@@ -249,10 +260,10 @@
 | SpokesX | https://www.spokesx.com/ | 工序 4，付费品牌视频工作台 |
 | Shuffle | https://www.textshuffle.com/ | 成片后的发布助手，带 MCP 说明 |
 | LobbyClip | https://www.lobbyclip.com/ | 工序 5，双人模板视频 |
-| Magic Hour Image-to-Video | https://magichour.ai/products/image-to-video | 链 B，图生视频预览 |
-| MartLLM | https://martllm.com/docs/mcp | 链 B，付费模型网关，先报价再生成 |
+| Magic Hour Image-to-Video | https://magichour.ai/products/image-to-video | 链 B 生成上游，图生视频预览。2026-12-30 从特效与合成改到这里 |
+| MartLLM | https://martllm.com/docs/mcp | 链 B 生成上游，付费模型网关，先报价再生成。2026-12-30 从特效与合成改到这里 |
 
 ---
 
 *整理说明：基于公开网络检索、GitHub 趋势、领域常识汇编；链接与产品形态可能随时间变更，请以各项目官方页面为准。*  
-*排序总表最后更新：2025 年 1 月（2026-11-22 只验活链接）。上方附录在 2026-12-09 写入，2026-12-28 补上其后进入 README 的条目，没有重排名次。*
+*排序总表最后更新：2025 年 1 月（2026-11-22 只验活链接）。上方附录在 2026-12-09 写入，2026-12-28 补上其后进入 README 的条目，2026-12-30 补上链 B 的制片工作室和生成上游，没有重排名次。*
