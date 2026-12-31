@@ -170,6 +170,7 @@
 | [Hotel Lobby AI Trend](https://hotellobbyaitrend.com/) | 网页 | 上传两张正脸照片生成「酒店大堂」橙色录音棚双人对唱模板视频（含声音），9:16/16:9，另有 Alors on Danse 白棚模板 | 网页 | 付费 | 6/10 |
 | [LobbyClip](https://www.lobbyclip.com/) | 网页 | 两张照片生成双人模板短片，1–15 秒，480p $4.99、720p $8.99，无订阅。符合条件的 Google 账号可在北京时间 16:00 至次日 10:00 试用一次 3 秒 480p。生成时照片会送到 Kie.ai。只使用有权且经同意的照片 | 网页 | 付费 | 6/10 |
 | [Magic Hour Image-to-Video](https://magichour.ai/products/image-to-video) | 网页 | 上传一张图，可选运动提示词，下载 MP4。免注册可出 3 秒、480p、带水印预览，同一网络每天与其他工具共享 3 次。更长、更高清和 Kling、Veo 等模型要付费。官方图生视频 API 从每秒 $0.023 起 | 网页 | 免费+付费 | 7/10 |
+| [NanoMaker AI](https://nanomaker.im/) | 网页 | 独立第三方工具，使用 Nano Banana 等模型生成和编辑图片，并生成 AI 视频；与 Google 无隶属关系 | 网页 | 免费试用+付费 | — |
 | [MartLLM](https://martllm.com/docs/mcp) | 托管 API+MCP | 付费的图像和视频模型网关，不是剪辑器，也不生成视频代码。公开地址 https://api.martllm.com/mcp/public 可不带密钥查模型和报价，不能生成。正式调用按模型计价，失败不计费 | 网页+MCP | 付费 | 6.5/10 |
 
 #### 工作流与效率工具
