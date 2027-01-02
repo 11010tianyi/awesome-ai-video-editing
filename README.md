@@ -155,6 +155,7 @@
 | [Video2X](https://github.com/k4yt3x/video2x) | 开源 | AI 视频超分辨率增强，2024 升级版提速 40%，画质修复首选 | Win/Mac/Linux | 免费 | 9/10 |
 | [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) | 桌面 | 专业级免费剪辑软件，NeuralCut AI 剪辑、调色行业标杆，支持 8K/HDR | Win/Mac/Linux | 免费+付费 | 8.5/10 |
 | [Topaz Video AI](https://www.topazlabs.com/topaz-video-ai) | 桌面 | 专业级视频增强、去模糊、慢动作补帧 | Win/Mac | 付费 | 7/10 |
+| [GenPlenty](https://genplenty.com/video-upscaler) | 在线 | 上传已有视频做超分辨率放大，可选择保留原声并查看预估积分 | Web | 付费 | 7/10 |
 
 #### AI 特效与合成
 
